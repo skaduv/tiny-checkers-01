@@ -55,7 +55,7 @@ def ev(B):
   elif p=="B":s+=170+c
   else:s-=170+c
  return s
-TT={};ND=[0];LIM=7000
+TT={};ND=[0];LIM=16000
 class TO(Exception):pass
 def srch(B,s,d,a,b,nc):
  ND[0]+=1
@@ -64,7 +64,7 @@ def srch(B,s,d,a,b,nc):
  ms=gen(B,s)
  if not ms:return -99999
  cap=ms[0][2]
- if d<=0 and not cap:return ev(B) if s=="b" else -ev(B)
+ if d<=0 and not cap:return (ev(B) if s=="b" else -ev(B))+2*len(ms)
  k=None
  if not cap:
   k=("".join(B),s)
