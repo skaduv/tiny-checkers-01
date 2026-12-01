@@ -65,20 +65,25 @@ def srch(B,s,d,a,b,nc):
  if not ms:return -99999
  cap=ms[0][2]
  if d<=0 and not cap:return (ev(B) if s=="b" else -ev(B))+2*len(ms)
- k=None
+ k=None;tm=None;a0=a;b0=b
  if not cap:
-  k=("".join(B),s)
-  h=TT.get(k)
-  if h is not None and h[0]>=d:return h[1]
- nd=d if cap else d-1;o="w" if s=="b" else "b";a0=a;best=-10**9
+  k=("".join(B),s);h=TT.get(k)
+  if h is not None:
+   tm=h[3]
+   if h[0]>=d:
+    if h[2]==0:return h[1]
+    if h[2]==1:a=max(a,h[1])
+    else:b=min(b,h[1])
+    if a>=b:return h[1]
+ nd=d if cap else d-1;o="w" if s=="b" else "b";best=-10**9;bm=None
  if cap:ms.sort(key=lambda t:-len(t[0]))
- else:ms.sort(key=lambda t:0 if t[0][-1]//4 in(0,7) else 1)
+ else:ms.sort(key=lambda t:(0 if tuple(t[0])==tm else 1,0 if t[0][-1]//4 in(0,7) else 1))
  for path,nb,c in ms:
   v=-srch(nb,o,nd,-b,-a,0 if c else nc+1)
-  if v>best:best=v
+  if v>best:best=v;bm=tuple(path)
   if best>a:a=best
   if a>=b:break
- if k is not None and a0<best<b:TT[k]=(d,best)
+ if k is not None:TT[k]=(d,best,1 if best>=b0 else 2 if best<=a0 else 0,bm)
  return best
 def choose(pos):
  f=pos.split();B=list(f[0]);s=f[1];nc=int(f[2]);o="w" if s=="b" else "b"
