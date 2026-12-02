@@ -92,6 +92,7 @@ def choose(pos):
  ND[0]=0;best=ms[0]
  try:
   for d in range(1,64):
+   ms.sort(key=lambda m:m!=best)
    a=-10**9;cur=best
    for m in ms:
     v=-srch(m[1],o,d-1,-10**9,-a,0 if m[2] else nc+1)
